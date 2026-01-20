@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ms">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Laporan Aktiviti Kokurikulum 2025</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- PDF Generation Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+
+<body>
+    <div class="container no-print">
+        <header>
+            <h1>Sistem Laporan Bergambar Kokurikulum</h1>
+            <p>SJKT Sungai Tok Pawang</p>
+        </header>
+
+        <div class="main-layout">
+            <!-- Form Section -->
+            <section class="form-section">
+                <h2>Input Maklumat</h2>
+                <form id="reportForm">
+                    <div class="form-group">
+                        <label>Nama Persatuan/Kelab/Unit/Permainan</label>
+                        <input type="text" id="input_nama" list="kategori_list" placeholder="Contoh: Kelab Robotik">
+                        <datalist id="kategori_list">
+                            <option value="SAINS, TEKNOLOGI DAN MATEMATIK">
+                            <option value="REKACIPTA DAN INOVASI">
+                            <option value="KESENIAN DAN KEBUDAYAAN">
+                            <option value="DOKTOR MUDA">
+                            <option value="RUKUN NEGARA">
+                            <option value="TUNAS KADET REMAJA SEKOLAH">
+                            <option value="PERSATUAN BULAN SABIT MERAH">
+                            <option value="PENGAKAP KANAK-KANAK">
+                            <option value="BOLA SEPAK">
+                            <option value="OLAHRAGA">
+                            <option value="CATUR">
+                            <option value="BOLA JARING">
+                            <option value="HOKI">
+                            <option value="BADMINTON">
+                        </datalist>
+                    </div>
+                    <div class="form-group">
+                        <label>Nama Guru Penasihat</label>
+                        <input type="text" id="input_guru" list="guru_list" placeholder="Nama-nama guru">
+                        <datalist id="guru_list">
+                            <option value="TAMILARASI A/P KANDASAMY">
+                            <option value="DHARMAMBAL A/P MANIUM">
+                            <option value="GEETHAPRIYA A/P AMMIKAPATHI">
+                            <option value="GOBINATH A/L SUBRAMANIAM">
+                            <option value="KANAGES A/L MUTHIAH">
+                            <option value="KANTHAMMAH A/P NADARAJAN">
+                            <option value="G.A. KOMALAH DEVI A/P K. GOBI">
+                            <option value="KOTHAI A/P MUNIANDY">
+                            <option value="MALATHY A/P GNAUSELAM">
+                            <option value="MARIAMAL A/P GENESAN">
+                            <option value="MOGANAMBAL A/P BALKRISHNAN">
+                            <option value="NITHIA SANTHINI A/P KALIAPPAN">
+                            <option value="SINGITA A/P ARUMUGAM">
+                            <option value="PIRAMILA A/P GOPAL">
+                            <option value="VANITHAMALAR A/P MUNIANDY">
+                            <option value="CAUCILIA A/P NANDAKUMAR">
+                            <option value="SHOBA A/P A.RAJENTHIRAN">
+                            <option value="KOSHELLA DEVI A/P RAMAN">
+                            <option value="THANGAMANI A/P NADARAJAN">
+                            <option value="SARVES A/P ELANGOVAN">
+                        </datalist>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Perjumpaan Kali Ke</label>
+                            <input type="text" id="input_kali" list="kali_list" placeholder="Contoh: 1">
+                            <datalist id="kali_list">
+                                <option value="1">
+                                <option value="2">
+                                <option value="3">
+                                <option value="4">
+                                <option value="5">
+                                <option value="6">
+                                <option value="7">
+                                <option value="8">
+                                <option value="9">
+                                <option value="10">
+                                <option value="11">
+                                <option value="12">
+                                <option value="13">
+                                <option value="14">
+                                <option value="15">
+                                <option value="16">
+                                <option value="17">
+                                <option value="18">
+                                <option value="19">
+                                <option value="20">
+                                <option value="21">
+                                <option value="22">
+                                <option value="23">
+                                <option value="24">
+                            </datalist>
+                        </div>
+                        <div class="form-group">
+                            <label>Tarikh</label>
+                            <input type="date" id="input_tarikh">
+                        </div>
+                        <div class="form-group">
+                            <label>Hari</label>
+                            <input type="text" id="input_hari" list="hari_list" placeholder="Contoh: Rabu">
+                            <datalist id="hari_list">
+                                <option value="ISNIN">
+                                <option value="SELASA">
+                                <option value="RABU">
+                                <option value="KHAMIS">
+                                <option value="JUMAAT">
+                                <option value="SABTU">
+                                <option value="AHAD">
+                            </datalist>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Masa Mula</label>
+                            <input type="time" id="input_masa_mula">
+                        </div>
+                        <div class="form-group">
+                            <label>Masa Tamat</label>
+                            <input type="time" id="input_masa_tamat">
+                        </div>
+                        <div class="form-group">
+                            <label>Tempoh (Jam)</label>
+                            <input type="number" id="input_tempoh" step="0.5">
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Kehadiran Murid</label>
+                            <input type="number" id="input_hadir" placeholder="Hadir">
+                        </div>
+                        <div class="form-group">
+                            <label>Keseluruhan Murid</label>
+                            <input type="number" id="input_jumlah" placeholder="Jumlah">
+                        </div>
+                        <div class="form-group">
+                            <label>Tidak Hadir</label>
+                            <input type="number" id="input_tidak_hadir" placeholder="Tidak Hadir">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tajuk Aktiviti</label>
+                        <input type="text" id="input_tajuk" placeholder="Tajuk aktiviti">
+                    </div>
+                    <div class="form-group">
+                        <label>Aktiviti yang Dijalankan</label>
+                        <textarea id="input_aktiviti" rows="3" placeholder="Huraian aktiviti..."></textarea>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Gambar 1</label>
+                            <input type="file" id="input_gambar1" accept="image/*">
+                        </div>
+                        <div class="form-group">
+                            <label>Gambar 2</label>
+                            <input type="file" id="input_gambar2" accept="image/*">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Disediakan Oleh</label>
+                        <input type="text" id="input_disediakan" list="guru_list" placeholder="Nama guru penyedia">
+                    </div>
+
+                    <div class="form-group button-group">
+                        <button type="button" onclick="window.print()" class="print-btn">Pratonton & Cetak
+                            (PDF)</button>
+                        <button type="button" id="downloadPDF" class="download-btn">Simpan Sebagai PDF</button>
+                        <button type="button" id="downloadWord" class="word-btn">Simpan Sebagai Word</button>
+                        <a href="dashboard.html" class="dashboard-btn"
+                            style="text-decoration:none; background:#1e293b; color:white; padding:10px 20px; border-radius:5px; font-weight:bold; display:inline-block; text-align:center;">Buka
+                            Dashboard Data</a>
+                        <a href="https://drive.google.com/drive/folders/0B-50brw63wkifjVuZllvNkM4NnRZdlRBME5LdDduZUk2S3BOaFlxLXR3QjU1YWxGb1NPZXM?resourcekey=0-Q1AcAjQ4Q8MOAcZMcYWRgQ"
+                            target="_blank" class="drive-btn">Buka Folder Google Drive</a>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Preview Section -->
+            <section class="preview-section">
+                <h2>Pratonton Laporan</h2>
+                <div id="report-paper" class="report-paper">
+                    <!-- This matches the printed template -->
+                    <div class="report-header">
+                        <div class="logos">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/b/be/Logo_Kementerian_Pendidikan_Malaysia.png"
+                                alt="KPM" class="logo">
+                            <div class="school-info">
+                                <h3>SEKOLAH JENIS KEBANGSAAN TAMIL SUNGAI TOK PAWANG</h3>
+                                <p>சுங்கை தோப்பாவாங் தமிழ்ப்பள்ளி</p>
+                                <p class="contact">kbd3081@moe.edu.my – 04-4511581</p>
+                            </div>
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/b/be/Logo_Kementerian_Pendidikan_Malaysia.png"
+                                alt="TS25" class="logo ts25">
+                        </div>
+                        <div class="report-title">
+                            LAPORAN AKTIVITI KOKURIKULUM 2025
+                        </div>
+                    </div>
+
+                    <div class="bahagian-a">
+                        <p class="section-title">BAHAGIAN A</p>
+                        <p class="label">Nama Persatuan / Kelab / Unit Uniform / Permainan:</p>
+                        <p class="value" id="view_nama">&lt;&lt;1. Nama Persatuan / Kelab / Unit Uniform /
+                            Permainan&gt;&gt;</p>
+                        <p class="label">Nama-nama Guru Penasihat:</p>
+                        <p class="value" id="view_guru">&lt;&lt;2. Kehadiran Guru Pemimpin&gt;&gt;</p>
+                    </div>
+
+                    <div class="bahagian-b">
+                        <p class="section-title">BAHAGIAN B</p>
+                        <table class="report-table">
+                            <tr>
+                                <th>PERJUMPAAN KALI KE</th>
+                                <th>TARIKH</th>
+                                <th>HARI</th>
+                            </tr>
+                            <tr>
+                                <td id="view_kali">&lt;&lt;Sila klik perjumpaan kali ke berapa&gt;&gt;</td>
+                                <td id="view_tarikh">&lt;&lt;Tarikh&gt;&gt;</td>
+                                <td id="view_hari">&lt;&lt;Hari&gt;&gt;</td>
+                            </tr>
+                            <tr>
+                                <td>Masa Mula</td>
+                                <td>Masa Tamat</td>
+                                <td>Tempoh</td>
+                            </tr>
+                            <tr>
+                                <td id="view_masa_mula">&lt;&lt;Masa mula&gt;&gt;</td>
+                                <td id="view_masa_tamat">&lt;&lt;Masa tamat&gt;&gt;</td>
+                                <td><span id="view_tempoh">&lt;&lt;Tempoh&gt;&gt;</span> Jam</td>
+                            </tr>
+                        </table>
+
+                        <table class="report-table attendee-table">
+                            <tr>
+                                <th>KEHADIRAN MURID</th>
+                                <th>JUMLAH MURID TIDAK HADIR</th>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span id="view_hadir">&lt;&lt;4. Jumlah kehadiran murid (Contoh: 25)&gt;&gt;</span>
+                                    /
+                                    <span id="view_jumlah">&lt;&lt;5. Jumlah keseluruhan murid (Contoh:
+                                        30)&gt;&gt;</span> Orang
+                                </td>
+                                <td>
+                                    <span id="view_tidak_hadir">&lt;&lt;6. Jumlah tidak hadir (Contoh: 2 atau
+                                        0)&gt;&gt;</span> Orang
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="bahagian-c">
+                        <p class="section-title">BAHAGIAN C</p>
+                        <p class="subtitle">Bentuk Aktiviti dan Gerak Kerja yang dijalankan</p>
+                        <table class="report-table activity-table">
+                            <tr>
+                                <th width="30%">PERKARA</th>
+                                <th>BENTUK AKTIVITI</th>
+                            </tr>
+                            <tr>
+                                <td>TAJUK</td>
+                                <td id="view_tajuk">&lt;&lt;A. TAJUK&gt;&gt;</td>
+                            </tr>
+                            <tr>
+                                <td>AKTIVITI YANG DIJALANKAN</td>
+                                <td id="view_aktiviti">&lt;&lt;D. AKTIVITI YANG DIJALANKAN&gt;&gt;</td>
+                            </tr>
+                        </table>
+
+                        <div class="images-container">
+                            <p>Gambar</p>
+                            <div class="image-box-grid">
+                                <div class="image-box" id="img_preview1">
+                                    <span>&lt;&lt;GAMBAR1&gt;&gt;</span>
+                                </div>
+                                <div class="image-box" id="img_preview2">
+                                    <span>&lt;&lt;GAMBAR2&gt;&gt;</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="signatures">
+                        <div class="sig-box">
+                            <p><strong>DISEDIAKAN OLEH:</strong></p>
+                            <p id="view_disediakan" class="sig-name">&lt;&lt;8. Disediakan oleh : (Nama guru)&gt;&gt;
+                            </p>
+                            <p>SETIAUSAHA <span class="view_nama_small">&lt;&lt;1. Nama Persatuan / Kelab / Unit Uniform
+                                    / Permainan&gt;&gt;</span></p>
+                        </div>
+                        <div class="sig-box">
+                            <p><strong>DISAHKAN OLEH:</strong></p>
+                            <p class="sig-name">PUAN KALAIYARASI A/P KRISHNAN</p>
+                            <p>GPK KOKURIKULUM</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
